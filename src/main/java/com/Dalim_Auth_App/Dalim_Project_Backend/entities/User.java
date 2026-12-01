@@ -13,9 +13,9 @@ import java.util.*;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder // TODO Lombok annotation used to create objects easily using the Builder Pattern, especially when a class has many fields.
+@Builder // TODO: Build objects using Lombok's builder.
 @Entity()
-@Table(name = "users") // TODO tells JPA which database table will store the User entity’s data, but it does not specify which database the data will be stored in.
+@Table(name = "users") // TODO: Maps the User entity to the users table.
 public class User implements UserDetails {  // TODO This UserDetails comes from Spring Security, not from your project.
 
     @Id
