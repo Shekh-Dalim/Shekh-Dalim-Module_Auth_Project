@@ -1,4 +1,3 @@
-
 // TODO                              Rule Book (Security-এর নিয়ম বলে)
 
 package com.Dalim_Auth_App.Dalim_Project_Backend.configuration;
@@ -46,6 +45,7 @@ public class SecurityConfig {
                                 .requestMatchers("/api/v1/auth/login").permitAll()
                                 .requestMatchers("/api/v1/auth/refresh").permitAll()
                                 .requestMatchers("/api/v1/auth/logout").permitAll()
+                                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/assets/**").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, e) -> {
@@ -92,8 +92,8 @@ public class SecurityConfig {
 //        User.UserBuilder userBuilder = User.withDefaultPasswordEncoder();
 //
 //        UserDetails user1 = userBuilder.username("Dalim").password("abc").roles("ADMIN").build(); // TODO Create a UserDetails object with username "ankit", password "abc", and role "ADMIN".
-//        UserDetails user2 = userBuilder.username("Ruhul").password("xyz").roles("ADMIN").build();
-//        UserDetails user3 = userBuilder.username("Rahul").password("xyz").roles("USER").build();
+//        UserDetails user2 = userBuilder.username("Ruhul").password("abc").roles("ADMIN").build(); // TODO Create a UserDetails object with username "ankit", password "abc", and role "ADMIN".
+//        UserDetails user3 = userBuilder.username("Rahul").password("abc").roles("USER").build();
 //        return new InMemoryUserDetailsManager(user1,user2,user3);  // TODO InMemoryUserDetailsManager is used to store and manage user details in memory (RAM) instead of a database.
 //    }
 

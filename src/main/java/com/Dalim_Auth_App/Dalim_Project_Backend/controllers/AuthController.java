@@ -31,6 +31,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.Dalim_Auth_App.Dalim_Project_Backend.dtos.RegisterRequest;
 
 import java.time.Instant;
 import java.util.Arrays;
@@ -244,8 +245,16 @@ public class AuthController {
 
 
     @PostMapping("/register")
-    public ResponseEntity<UserDto> registerUser(@RequestBody UserDto userDto) {  // TODO @RequestBody is used to take data from the HTTP request body (usually JSON) and convert it into a Java object.
+    public ResponseEntity<UserDto> registerUser(
+            @RequestBody RegisterRequest request
+    ) {
+        UserDto userDto = new UserDto();
+        userDto.setName(request.name());
+        userDto.setEmail(request.email());
+        userDto.setPassword(request.password());
+        userDto.setEnable(true);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(authService.registerUser(userDto)); // TODO ResponseEntity is used to send a complete HTTP response to the client.
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(authService.registerUser(userDto));
     }
 }
