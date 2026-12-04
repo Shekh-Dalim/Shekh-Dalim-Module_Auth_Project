@@ -1,33 +1,20 @@
-#spring:
-#  datasource:
-#    url: jdbc:postgresql://localhost:5432/auth_app_yt
-#    username: postgres
-#    password: Ruhul@2002
-#
-#  jpa:
-#    hibernate:
-#      ddl-auto: update
-
-
 spring:
   application:
-
     name: dalim_project_backend
   profiles:
     active: dev
 
-
-
 server:
-  port: 8082
+  port: ${PORT:8082}
 
-
-# configurations
-#database configurations
-
-#PostgreSql configurations
-
-
-#email configurations
-
-#auth2 configurations
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: ${JWT_ISSUER:dalim-auth-app}
+    access-ttl-seconds: ${JWT_ACCESS_TTL_SECONDS:3600}
+    refresh-ttl-seconds: ${JWT_REFRESH_TTL_SECONDS:86400}
+    refresh-token-cookie-name: ${JWT_REFRESH_COOKIE_NAME:refreshToken}
+    cookie-secure: true
+    cookie-http-only: true
+    cookie-same-site: lax
+    cookie-domain: "${JWT_COOKIE_DOMAIN:}"
