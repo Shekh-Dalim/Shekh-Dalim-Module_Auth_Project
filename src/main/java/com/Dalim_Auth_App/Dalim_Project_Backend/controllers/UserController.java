@@ -12,17 +12,17 @@ import org.springframework.web.bind.annotation.*;
 @AllArgsConstructor
 public class UserController {
 
-    private final UserService userService;  // TODO why final? -> Keeps the injected UserService reference fixed after initialization.
+    private final UserService userService;
 
     @PostMapping
-    // Create User Api    TODO Receives user data, sends it to the Service to create the user, and returns the created user with HTTP 201 OK.
-    public ResponseEntity<UserDto> createUser(@RequestBody UserDto userDto) {   // TODO @RequestBody Takes JSON data from the HTTP request body and converts it into a Java object.
+    // Create User Api
+    public ResponseEntity<UserDto> createUser(@RequestBody UserDto userDto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(userDto));  //TODO ResponseEntity<UserDto> is the return type of the method.
     }
 
     // TODO get user by email
     @GetMapping("/email/{email}")
-    public ResponseEntity<UserDto> getUserByEmail(@PathVariable String email) {   // TODO @PathVariable is used to take a value directly from the URL path and put it into a Java variable.
+    public ResponseEntity<UserDto> getUserByEmail(@PathVariable String email) {
         return ResponseEntity.ok(userService.getUserByEmail(email));
     }
 
