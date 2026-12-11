@@ -1,4 +1,3 @@
-// TODO                      (Login-এর সময় Database থেকে User খুঁজে আনে)
 
 package com.Dalim_Auth_App.Dalim_Project_Backend.security;
 import com.Dalim_Auth_App.Dalim_Project_Backend.entities.User;
@@ -11,8 +10,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-
-
 @Service
 @RequiredArgsConstructor
 public class CustomUserDetailsService implements UserDetailsService {
@@ -20,7 +17,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     private final UserRepository userRepository;
 
 
-    // TODO Loads the user from the database during login.  // Login করার সময় Database থেকে User খুঁজে বের করা
+    // TODO Loads the user from the database during login.
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 

@@ -44,7 +44,8 @@ import java.util.UUID;
 @Service
 @Getter
 @Setter
-// TODO This is a Service class. I need to create one object of JwtService."
+
+// TODO: Create and validate JWTs, and read data from their claims.
 public class JwtService {
 
     private final SecretKey key;
@@ -62,6 +63,7 @@ public class JwtService {
         if (secrect == null || secrect.length() < 64) {
             throw new IllegalArgumentException("Invalid secret");
         }
+
         // TODO Stores values in fields
         this.key = Keys.hmacShaKeyFor(secrect.getBytes(StandardCharsets.UTF_8)); // TODO "Convert the Secret String into a SecretKey object."
         this.accessTtlSeconds = accessTtlSeconds;
@@ -113,30 +115,36 @@ public class JwtService {
         return Jwts.parser().verifyWith(key).build().parseSignedClaims(token);
     }
 
+    // TODO: Check whether the JWT is an access token.
     public boolean isAccessToken(String token) {
         Claims c = parse(token).getPayload();
         return "access".equals(c.get("typ"));
     }
 
+    // TODO: Check whether the JWT is a refresh token.
     public boolean isRefreshToken(String token) {
         Claims c = parse(token).getPayload();
         return "refresh".equals(c.get("typ"));
     }
 
+    // TODO: Read the user's UUID from the token's subject.
     public UUID getUserId(String token) {
         Claims c = parse(token).getPayload();
         return UUID.fromString(c.getSubject());
     }
 
+    // TODO: Read the token's unique ID (jti).
     public String getJti(String token) {
         return parse(token).getPayload().getId();
     }
 
+    // TODO: Read the user's role names from the token.
     public List<String> getRoles(String token) {
         Claims c = parse(token).getPayload();
         return (List<String>) c.get("roles");
     }
 
+    // TODO: Read the user's email from the token.
     public String getEmail(String token) {
         Claims c = parse(token).getPayload();
         return (String) c.get("email");

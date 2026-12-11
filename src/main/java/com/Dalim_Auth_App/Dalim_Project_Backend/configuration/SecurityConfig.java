@@ -26,7 +26,6 @@ import java.util.Map;
 
 @Configuration
 @EnableWebSecurity
-
 public class SecurityConfig {
 
     @Autowired
@@ -74,7 +73,7 @@ public class SecurityConfig {
 
     // TODO Creates a PasswordEncoder bean so Spring Security can hash passwords before saving them and verify them during login.
     @Bean
-    public PasswordEncoder passwordEncoder() {
+    public PasswordEncoder passwordEncoder() { // TODO BCryptPasswordEncoder is a class that implements the PasswordEncoder interface.
         return new BCryptPasswordEncoder();
     }
 

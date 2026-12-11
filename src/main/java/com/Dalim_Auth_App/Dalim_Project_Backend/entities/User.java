@@ -65,7 +65,7 @@ public class User implements UserDetails {  // TODO This UserDetails comes from 
 
 
 
-    // TODO Over ride the all UserDetails interface method
+    // TODO: Convert the user's roles into authorities that Spring Security can use.
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {   // TODO getAuthorities() returns the collection of authorities (such as ROLE_ADMIN or ROLE_USER) granted to the authenticated user.
 
