@@ -26,21 +26,24 @@ public class RefreshToken {
     @Column(name = "jti", unique = true, nullable = false, updatable = false)
     private String jti; // TODO token id
 
+    // TODO: Identifies which user the refresh token belongs to.
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false, updatable = false)
     private User user;
 
+    // TODO: Stores when the refresh token was created.
     @Column(updatable = false, nullable = false)
     private Instant createdAt;
 
+    // TODO: Stores when the refresh token will expire.
     @Column(nullable = false)
     private Instant expiresAt;
 
+    // TODO: Indicates whether the refresh token has been revoked.
     @Column(nullable = false)
     private boolean revoked;
 
-//    private String refreshToken;
-
+    // TODO: Stores the JTI of the new refresh token that replaces the old one.
     private String replacedByToken;
 
 

@@ -121,6 +121,7 @@ public class JwtService {
         return "access".equals(c.get("typ"));
     }
 
+
     // TODO: Check whether the JWT is a refresh token.
     public boolean isRefreshToken(String token) {
         Claims c = parse(token).getPayload();

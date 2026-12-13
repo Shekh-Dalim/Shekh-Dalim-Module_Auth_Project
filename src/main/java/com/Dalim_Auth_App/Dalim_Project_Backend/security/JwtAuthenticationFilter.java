@@ -34,6 +34,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {  // TODO thi
     private Logger logger = LoggerFactory.getLogger(JwtAuthenticationFilter.class);
 
     @Override
+    // TODO The doFilterInternal() method is used to extract and validate the JWT access token, fetch the user details from the database, and set the user's authentication in the SecurityContext before the request reaches the controller.
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 
 

@@ -54,7 +54,7 @@ public class AuthController {
     private final CookieService cookieService;
 
 
-    // TODO Login method means create the token
+    // TODO: Authenticate the user and generate access and refresh tokens.
     @PostMapping("/login")
     public ResponseEntity<TokenResponse> login(@RequestBody LoginRequest loginRequest, HttpServletResponse response) {
 
@@ -91,6 +91,7 @@ public class AuthController {
 
     }
 
+    // TODO: Verify the user's email and password using AuthenticationManager.
     private Authentication authenticate(LoginRequest loginRequest) {
         try {
             return authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.email(), loginRequest.password()));
@@ -100,9 +101,7 @@ public class AuthController {
     }
 
 
-    // TODO access and refresh token renule karne ke lie api banaii
-
-
+    // TODO: Revoke the old refresh token and generate new tokens after validation.
     @PostMapping("/refresh")
     public ResponseEntity<TokenResponse> refreshToken(
             @RequestBody(required = false) RefreshTokenRequest body,
@@ -159,7 +158,7 @@ public class AuthController {
     }
 
 
-    // TODO logout the refresh token
+    // TODO: Revoke the refresh token and clear the cookie and SecurityContext.
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(HttpServletRequest request, HttpServletResponse response) {
 
@@ -191,7 +190,7 @@ public class AuthController {
 
 
 
-    // TODO This method will read refresh token from request header or body
+    // TODO: Extract the refresh token from cookies, request body, or headers.
     private Optional<String> readRefreshTokenFromRequest(RefreshTokenRequest body, HttpServletRequest request) {
         // 1. prefer reading refresh token from cookies
         if (request.getCookies() != null) {
@@ -243,7 +242,7 @@ public class AuthController {
 
     }
 
-
+    // TODO: Register a new user and save their details in the database.
     @PostMapping("/register")
     public ResponseEntity<UserDto> registerUser(
             @RequestBody RegisterRequest request
