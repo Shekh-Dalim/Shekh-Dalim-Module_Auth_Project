@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
-public class JwtAuthenticationFilter extends OncePerRequestFilter {
+public class JwtAuthenticationFilter extends OncePerRequestFilter {  // TODO this class OncePerRequestFilter give doFilterInternal
 
     private final JwtService jwtService;
     private final UserRepository userRepository;

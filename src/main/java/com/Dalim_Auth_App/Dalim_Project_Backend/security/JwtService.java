@@ -48,12 +48,12 @@ import java.util.UUID;
 // TODO: Create and validate JWTs, and read data from their claims.
 public class JwtService {
 
-    private final SecretKey key;
-    private final long accessTtlSeconds;
-    private final long refreshTtlSeconds;
-    private final String issuer;
+    private final SecretKey key; // TODO Came from Java.kripto
+    private final long accessTtlSeconds; //TODO Defines how long the access token remains valid in seconds
+    private final long refreshTtlSeconds;  //TODO Defines how long the refresh token remains valid in seconds
+    private final String issuer;  //TODO Identifies the application that issues the token
 
-    // TODO Constructor , "Go to application.yml and bring me these values."
+    // TODO Constructor , "Go to application.yml and bring me these values thats why used @Value"
     public JwtService(
             @Value("${security.jwt.secret}") String secrect,
             @Value("${security.jwt.access-ttl-seconds}") long accessTtlSeconds,
